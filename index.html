@@ -821,6 +821,325 @@
             color: var(--ink-secondary);
         }
 
+        /* ==========================================================================
+           9. INTERACTIVE CHALLENGE & LAB (Quiz, Sonic Reflex Game & Field Poll)
+           ========================================================================== */
+        .challenge-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 28px;
+        }
+
+        @media (min-width: 960px) {
+            .challenge-grid {
+                grid-template-columns: 1.15fr 0.85fr;
+                gap: 32px;
+            }
+        }
+
+        .challenge-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-hairline);
+            border-radius: 16px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        @media (min-width: 640px) {
+            .challenge-card {
+                padding: 30px;
+            }
+        }
+
+        .challenge-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .challenge-pill-tag {
+            font-family: var(--font-mono);
+            font-size: 11.5px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--accent-green);
+        }
+
+        .quiz-progress-pill {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            padding: 4px 12px;
+            border-radius: 9999px;
+            border: 1px solid var(--border-hairline);
+            background-color: #FFFFFF;
+        }
+
+        .quiz-question-text {
+            font-family: var(--font-serif);
+            font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+            line-height: 1.25;
+            letter-spacing: -0.02em;
+            color: var(--ink-primary);
+            margin-bottom: 18px;
+        }
+
+        .quiz-options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .quiz-option-btn {
+            width: 100%;
+            text-align: left;
+            min-height: 48px;
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 1px solid var(--border-hairline);
+            background-color: #FFFFFF;
+            color: var(--ink-primary);
+            font-size: 14.5px;
+            line-height: 1.4;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: background-color 0.16s ease, transform 0.12s ease;
+        }
+
+        .quiz-option-btn:hover:not(:disabled) {
+            background-color: var(--bg-paper-alt);
+        }
+
+        .quiz-option-btn:disabled {
+            cursor: default;
+        }
+
+        .quiz-option-btn.correct {
+            background-color: rgba(26, 137, 23, 0.12);
+            border-color: var(--accent-green);
+            font-weight: 600;
+        }
+
+        .quiz-option-btn.incorrect {
+            background-color: rgba(201, 42, 42, 0.1);
+            border-color: var(--accent-red);
+        }
+
+        .option-letter {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 26px;
+            height: 26px;
+            border-radius: 9999px;
+            border: 1px solid var(--border-hairline);
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .quiz-feedback-box {
+            display: none;
+            padding: 14px 16px;
+            border-radius: 12px;
+            border: 1px solid var(--border-hairline);
+            background-color: #FFFFFF;
+            font-size: 13.5px;
+            line-height: 1.5;
+            color: var(--ink-secondary);
+        }
+
+        .quiz-feedback-box.visible {
+            display: block;
+        }
+
+        .cert-card {
+            background-color: #FFFFFF;
+            border: 1.5px solid var(--border-hairline);
+            border-radius: 14px;
+            padding: 24px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .cert-seal {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background-color: var(--accent-green);
+            color: #FCFBF7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-serif);
+            font-size: 22px;
+            font-weight: 700;
+            border: 2px solid var(--ink-primary);
+        }
+
+        /* Sonic Reflex Mini-Game */
+        .reflex-stage {
+            background-color: #FFFFFF;
+            border: 1px solid var(--border-hairline);
+            border-radius: 14px;
+            padding: 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 195px;
+            gap: 12px;
+            transition: background-color 0.15s ease;
+        }
+
+        .reflex-stage.armed {
+            background-color: #EFECE4;
+        }
+
+        .reflex-stage.alert {
+            background-color: rgba(201, 42, 42, 0.12);
+            border-color: var(--accent-red);
+        }
+
+        .reflex-stage.success {
+            background-color: rgba(26, 137, 23, 0.1);
+            border-color: var(--accent-green);
+        }
+
+        .reflex-metric-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            width: 100%;
+        }
+
+        .reflex-stat {
+            background-color: #FFFFFF;
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 10px 8px;
+            text-align: center;
+        }
+
+        .reflex-stat-label {
+            font-size: 11px;
+            color: var(--ink-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .reflex-stat-val {
+            font-family: var(--font-mono);
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--ink-primary);
+            margin-top: 2px;
+        }
+
+        /* Field Note Poll */
+        .poll-full-card {
+            margin-top: 28px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-hairline);
+            border-radius: 16px;
+            padding: 24px;
+        }
+
+        @media (min-width: 640px) {
+            .poll-full-card {
+                padding: 30px;
+            }
+        }
+
+        .poll-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        @media (min-width: 720px) {
+            .poll-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 14px;
+            }
+        }
+
+        .poll-option {
+            position: relative;
+            overflow: hidden;
+            text-align: left;
+            min-height: 54px;
+            padding: 14px 18px;
+            border-radius: 12px;
+            border: 1px solid var(--border-hairline);
+            background-color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            transition: border-color 0.2s ease;
+        }
+
+        .poll-option:hover {
+            border-color: var(--accent-green);
+        }
+
+        .poll-option.voted {
+            border-width: 1.5px;
+            border-color: var(--accent-green);
+        }
+
+        .poll-fill {
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            background-color: rgba(26, 137, 23, 0.13);
+            width: 0%;
+            transition: width 0.45s ease;
+            pointer-events: none;
+        }
+
+        .poll-label {
+            position: relative;
+            z-index: 1;
+            font-size: 14.5px;
+            font-weight: 500;
+            color: var(--ink-primary);
+        }
+
+        .poll-pct {
+            position: relative;
+            z-index: 1;
+            font-family: var(--font-mono);
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--ink-secondary);
+        }
+
+        .poll-insight {
+            margin-top: 16px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            background-color: #FFFFFF;
+            border: 1px solid var(--border-subtle);
+            font-size: 13.5px;
+            color: var(--ink-secondary);
+        }
+
         .site-footer {
             padding: 28px 0 36px;
             background-color: var(--bg-paper);
@@ -856,6 +1175,7 @@
                     <a href="#architecture">Architecture</a>
                     <a href="#telemetry">Telemetry Lab</a>
                     <a href="#circuit">Circuit &amp; Sketch</a>
+                    <a href="#quiz-games">Quiz &amp; Games</a>
                     <a href="#specifications">Specifications</a>
                 </nav>
 
@@ -876,6 +1196,7 @@
             <a href="#architecture">Architecture &amp; 4-in-1 Box</a>
             <a href="#telemetry">Interactive Telemetry Lab</a>
             <a href="#circuit">Breadboard Wiring &amp; C++ Code</a>
+            <a href="#quiz-games">Quiz &amp; Games Challenge</a>
             <a href="#specifications">Technical Specifications</a>
         </div>
     </header>
@@ -1357,12 +1678,161 @@ void loop() {
     </section>
 
     <!-- ======================================================================
-         SECTION 4: TECHNICAL SPECIFICATIONS
+         SECTION 3.5: INTERACTIVE CHALLENGE & LAB (Quiz, Sonic Reflex & Poll)
          ====================================================================== -->
-    <section id="specifications" class="section-block section-alt">
+    <section id="quiz-games" class="section-block section-alt">
         <div class="container">
             <div class="section-header">
-                <span class="section-tag">04 / Exhibition Reference Sheet</span>
+                <span class="section-tag">04 / Interactive Challenge &amp; Lab</span>
+                <h2 class="section-title">Test your physics &amp; reflex speed against Ortho-Grip.</h2>
+                <p class="section-lead">
+                    Built for science fair visitors and judges: answer 5 assistive-engineering questions to earn your certificate, benchmark your human reaction time against the Arduino UNO’s 60 ms sonar loop, and cast your field-environment vote.
+                </p>
+            </div>
+
+            <div class="challenge-grid">
+                <!-- 1. Mobility & Engineering Quiz (5 Interactive Questions) -->
+                <div class="challenge-card">
+                    <div>
+                        <div class="challenge-header">
+                            <span class="challenge-pill-tag">● 01 / Mobility &amp; Engineering Quiz</span>
+                            <span id="quizProgressPill" class="quiz-progress-pill">Question 1 of 5 • Score: 0</span>
+                        </div>
+
+                        <div id="quizActiveView" style="margin-top: 20px;">
+                            <h3 id="quizQuestionText" class="quiz-question-text">Loading question...</h3>
+                            <div id="quizOptionsList" class="quiz-options-list"></div>
+                            <div id="quizFeedbackBox" class="quiz-feedback-box" style="margin-top: 14px;"></div>
+                        </div>
+
+                        <!-- Earned Certificate View (Shown on Completion) -->
+                        <div id="quizCertView" style="display: none; margin-top: 20px;">
+                            <div class="cert-card">
+                                <div class="cert-seal" aria-hidden="true">OG</div>
+                                <div style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-green); font-weight: 600;">
+                                    Official Academic Exhibition Credential
+                                </div>
+                                <h3 style="font-family: var(--font-serif); font-size: 26px; line-height: 1.15;">
+                                    Ortho-Grip Certified Engineer
+                                </h3>
+                                <p id="certScoreSummary" style="font-size: 14.5px; color: var(--ink-secondary); max-width: 420px;">
+                                    You mastered ultrasonic echolocation math, SW-520D tilt physics, and assistive ergonomic design.
+                                </p>
+                                <div style="font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-muted); padding-top: 6px;">
+                                    VERIFIED PROTOTYPE: ALL-SILVER 4-IN-1 EDITION
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 10px; border-top: 1px solid var(--border-subtle);">
+                        <span id="quizHintLabel" style="font-size: 12.5px; color: var(--ink-muted);">Select an answer to continue</span>
+                        <button type="button" id="quizNextBtn" class="btn-pill-dark" style="display: none;">Next question →</button>
+                        <button type="button" id="quizRestartBtn" class="btn-pill-outline" style="display: none; min-height: 42px; padding: 8px 20px;">Retake quiz</button>
+                    </div>
+                </div>
+
+                <!-- 2. Obstacle Reaction Mini-Game ('Sonic Reflex Test') -->
+                <div class="challenge-card">
+                    <div>
+                        <div class="challenge-header">
+                            <span class="challenge-pill-tag">● 02 / Sonic Reflex Test</span>
+                            <span class="quiz-progress-pill">UNO Sonar: 60 ms</span>
+                        </div>
+
+                        <p style="font-size: 14px; color: var(--ink-secondary); margin: 16px 0;">
+                            Can you react faster than Ortho-Grip’s HC-SR04 + Arduino UNO loop? Tap <strong>Start Reflex Test</strong>, wait for a sudden hazard alert, and tap immediately (or press <strong>Spacebar</strong>).
+                        </p>
+
+                        <div id="reflexStage" class="reflex-stage">
+                            <div id="reflexBadge" style="font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--ink-muted); text-transform: uppercase;">
+                                Ready for Benchmark
+                            </div>
+                            <div id="reflexMainText" style="font-family: var(--font-serif); font-size: 24px; line-height: 1.2;">
+                                Human Reflex vs. 60 ms Sonar
+                            </div>
+                            <div id="reflexSubText" style="font-size: 13px; color: var(--ink-secondary);">
+                                Average human visual/tactile reflex is 220–280 ms.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; gap: 14px;">
+                        <div class="reflex-metric-row">
+                            <div class="reflex-stat">
+                                <div class="reflex-stat-label">Your Last</div>
+                                <div id="reflexLastVal" class="reflex-stat-val">— ms</div>
+                            </div>
+                            <div class="reflex-stat">
+                                <div class="reflex-stat-label">Best Run</div>
+                                <div id="reflexBestVal" class="reflex-stat-val">— ms</div>
+                            </div>
+                            <div class="reflex-stat">
+                                <div class="reflex-stat-label">Ortho-Grip</div>
+                                <div class="reflex-stat-val" style="color: var(--accent-green);">60 ms</div>
+                            </div>
+                        </div>
+
+                        <button type="button" id="reflexActionBtn" class="btn-pill-dark" style="width: 100%; min-height: 48px;">
+                            Start Reflex Test
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Interactive 'Design Your Scenario' / Field Note Poll -->
+            <div class="poll-full-card">
+                <div class="challenge-header">
+                    <span class="challenge-pill-tag">● 03 / Visitor Field-Environment Poll</span>
+                    <span id="pollTotalCount" class="quiz-progress-pill">142 Visitor Votes</span>
+                </div>
+
+                <div style="margin-top: 16px;">
+                    <h3 style="font-family: var(--font-serif); font-size: 23px; line-height: 1.2;">
+                        Where would Ortho-Grip’s unified 4-in-1 sensor module help most in daily life?
+                    </h3>
+                    <p style="font-size: 14px; color: var(--ink-secondary); margin-top: 6px;">
+                        Tap an environment below to cast your exhibition vote and reveal an engineering field note.
+                    </p>
+                </div>
+
+                <div id="pollOptionsGrid" class="poll-grid">
+                    <button type="button" class="poll-option" data-poll="0">
+                        <span class="poll-fill" style="width: 34%;"></span>
+                        <span class="poll-label">Dimly Lit Stairs &amp; Curbs</span>
+                        <span class="poll-pct">34%</span>
+                    </button>
+                    <button type="button" class="poll-option" data-poll="1">
+                        <span class="poll-fill" style="width: 28%;"></span>
+                        <span class="poll-label">Crowded School &amp; Transit Hallways</span>
+                        <span class="poll-pct">28%</span>
+                    </button>
+                    <button type="button" class="poll-option" data-poll="2">
+                        <span class="poll-fill" style="width: 23%;"></span>
+                        <span class="poll-label">Uneven Outdoor Sidewalks</span>
+                        <span class="poll-pct">23%</span>
+                    </button>
+                    <button type="button" class="poll-option" data-poll="3">
+                        <span class="poll-fill" style="width: 15%;"></span>
+                        <span class="poll-label">Unfamiliar Indoor Buildings</span>
+                        <span class="poll-pct">15%</span>
+                    </button>
+                </div>
+
+                <div id="pollInsightBox" class="poll-insight">
+                    <strong>Engineering Field Note:</strong> Ultrasonic 40 kHz sonar operates independently of ambient lighting—detecting step-downs and concrete curbs in complete darkness up to 70 cm ahead.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 4: TECHNICAL SPECIFICATIONS
+         ====================================================================== -->
+    <section id="specifications" class="section-block">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">05 / Exhibition Reference Sheet</span>
                 <h2 class="section-title">Technical specifications.</h2>
             </div>
 
@@ -1405,6 +1875,7 @@ void loop() {
                 <a href="#architecture">Architecture</a>
                 <a href="#telemetry">Telemetry Lab</a>
                 <a href="#circuit">Circuit &amp; Sketch</a>
+                <a href="#quiz-games">Quiz &amp; Games</a>
                 <a href="#specifications">Specifications</a>
             </div>
         </div>
@@ -1638,6 +2109,290 @@ void loop() {
             // Initial immediate render on load
             appendSerialLine('ORTHO-GRIP TELEMETRY ONLINE (UNO R3)');
             updateTelemetry(true);
+
+            // ==================================================================
+            // 5. MOBILITY & ENGINEERING QUIZ (5 Interactive Questions)
+            // ==================================================================
+            const quizData = [
+                {
+                    q: "How does the HC-SR04 sensor calculate the exact distance to an obstacle?",
+                    options: [
+                        "By measuring infrared heat radiated by objects",
+                        "By timing a 40 kHz ultrasonic echo and dividing sound travel time by 2",
+                        "By bouncing visible laser light off the floor"
+                    ],
+                    correct: 1,
+                    explanation: "Sound travels at ~0.034 cm/µs. Since the pulse travels to the obstacle and back, the Arduino UNO divides (duration × 0.034) by 2."
+                },
+                {
+                    q: "What happens inside the SW-520D tilt sensor when Ortho-Grip is dropped past 45°?",
+                    options: [
+                        "Two conductive metal balls roll away from the pins, opening the circuit",
+                        "A miniature gyroscope spins up to stabilize the shaft",
+                        "The ultrasonic sensor switches off to save battery"
+                    ],
+                    correct: 0,
+                    explanation: "The SW-520D houses two rolling metallic balls. Tilting past 45° breaks contact, pulling Digital Pin D2 HIGH via INPUT_PULLUP to trigger the fall alarm."
+                },
+                {
+                    q: "Why are all four core electronics housed inside one mid-shaft enclosure?",
+                    options: [
+                        "To make the walking stick heavier at the very bottom",
+                        "To eliminate loose external wires and keep the center of gravity balanced",
+                        "To block ultrasonic waves from leaving the front"
+                    ],
+                    correct: 1,
+                    explanation: "Consolidating the HC-SR04, SW-520D, Arduino UNO, and breadboard into one mid-shaft box prevents snagging and preserves natural wrist balance."
+                },
+                {
+                    q: "At what obstacle distance does Ortho-Grip trigger its audible proximity warning?",
+                    options: [
+                        "70 cm (about one full walking stride ahead)",
+                        "5 cm (only after touching the wall)",
+                        "400 cm (across an entire auditorium)"
+                    ],
+                    correct: 0,
+                    explanation: "A 70 cm threshold gives the user roughly one full stride of advance notice before encountering a curb, step, or doorway."
+                },
+                {
+                    q: "Why is ultrasonic sonar more reliable than optical sensors on dark staircases?",
+                    options: [
+                        "Ultrasonic waves glow in the dark",
+                        "Acoustic waves rely on air pressure echoes rather than ambient lighting",
+                        "Optical sensors only work underwater"
+                    ],
+                    correct: 1,
+                    explanation: "Because the HC-SR04 uses 40 kHz sound pulses instead of light, its accuracy is completely unaffected by shadows, glare, or dark hallways."
+                }
+            ];
+
+            let currentQuizIdx = 0;
+            let quizScore = 0;
+            let quizAnswered = false;
+
+            const quizProgressPill = document.getElementById('quizProgressPill');
+            const quizActiveView = document.getElementById('quizActiveView');
+            const quizCertView = document.getElementById('quizCertView');
+            const quizQuestionText = document.getElementById('quizQuestionText');
+            const quizOptionsList = document.getElementById('quizOptionsList');
+            const quizFeedbackBox = document.getElementById('quizFeedbackBox');
+            const quizHintLabel = document.getElementById('quizHintLabel');
+            const quizNextBtn = document.getElementById('quizNextBtn');
+            const quizRestartBtn = document.getElementById('quizRestartBtn');
+            const certScoreSummary = document.getElementById('certScoreSummary');
+
+            function renderQuizQuestion() {
+                const item = quizData[currentQuizIdx];
+                quizAnswered = false;
+                quizProgressPill.textContent = 'Question ' + (currentQuizIdx + 1) + ' of ' + quizData.length + ' • Score: ' + quizScore;
+                quizQuestionText.textContent = item.q;
+                quizFeedbackBox.classList.remove('visible');
+                quizFeedbackBox.textContent = '';
+                quizNextBtn.style.display = 'none';
+                quizHintLabel.textContent = 'Select an answer to continue';
+
+                quizOptionsList.innerHTML = '';
+                const letters = ['A', 'B', 'C'];
+                item.options.forEach(function (optText, idx) {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'quiz-option-btn';
+                    btn.innerHTML = '<span class="option-letter">' + letters[idx] + '</span><span>' + optText + '</span>';
+                    btn.addEventListener('click', function () {
+                        handleQuizChoice(idx, btn);
+                    });
+                    quizOptionsList.appendChild(btn);
+                });
+            }
+
+            function handleQuizChoice(selectedIdx, clickedBtn) {
+                if (quizAnswered) return;
+                quizAnswered = true;
+
+                const item = quizData[currentQuizIdx];
+                const allBtns = quizOptionsList.querySelectorAll('.quiz-option-btn');
+                allBtns.forEach(function (b, idx) {
+                    b.disabled = true;
+                    if (idx === item.correct) {
+                        b.classList.add('correct');
+                    }
+                });
+
+                if (selectedIdx === item.correct) {
+                    quizScore += 1;
+                    quizFeedbackBox.innerHTML = '<strong style="color: var(--accent-green);">Correct!</strong> ' + item.explanation;
+                } else {
+                    clickedBtn.classList.add('incorrect');
+                    quizFeedbackBox.innerHTML = '<strong style="color: var(--accent-red);">Not quite.</strong> ' + item.explanation;
+                }
+
+                quizProgressPill.textContent = 'Question ' + (currentQuizIdx + 1) + ' of ' + quizData.length + ' • Score: ' + quizScore;
+                quizFeedbackBox.classList.add('visible');
+                quizHintLabel.textContent = currentQuizIdx < quizData.length - 1 ? 'Ready for next question' : 'Quiz complete!';
+                quizNextBtn.textContent = currentQuizIdx < quizData.length - 1 ? 'Next question →' : 'View certificate →';
+                quizNextBtn.style.display = 'inline-flex';
+            }
+
+            if (quizNextBtn) {
+                quizNextBtn.addEventListener('click', function () {
+                    if (currentQuizIdx < quizData.length - 1) {
+                        currentQuizIdx += 1;
+                        renderQuizQuestion();
+                    } else {
+                        quizActiveView.style.display = 'none';
+                        quizCertView.style.display = 'block';
+                        quizNextBtn.style.display = 'none';
+                        quizRestartBtn.style.display = 'inline-flex';
+                        quizHintLabel.textContent = 'Final Score: ' + quizScore + ' / ' + quizData.length;
+                        certScoreSummary.textContent = 'Scored ' + quizScore + ' out of ' + quizData.length + ' on ultrasonic echolocation math, SW-520D tilt physics, and assistive mobility engineering.';
+                    }
+                });
+            }
+
+            if (quizRestartBtn) {
+                quizRestartBtn.addEventListener('click', function () {
+                    currentQuizIdx = 0;
+                    quizScore = 0;
+                    quizCertView.style.display = 'none';
+                    quizActiveView.style.display = 'block';
+                    quizRestartBtn.style.display = 'none';
+                    renderQuizQuestion();
+                });
+            }
+
+            if (quizQuestionText) {
+                renderQuizQuestion();
+            }
+
+            // ==================================================================
+            // 6. SONIC REFLEX TEST (Human Reaction vs. 60 ms Arduino UNO)
+            // ==================================================================
+            const reflexStage = document.getElementById('reflexStage');
+            const reflexBadge = document.getElementById('reflexBadge');
+            const reflexMainText = document.getElementById('reflexMainText');
+            const reflexSubText = document.getElementById('reflexSubText');
+            const reflexLastVal = document.getElementById('reflexLastVal');
+            const reflexBestVal = document.getElementById('reflexBestVal');
+            const reflexActionBtn = document.getElementById('reflexActionBtn');
+
+            const hazardPrompts = [
+                "CURB DETECTED AT 48 CM!",
+                "STAIR DROP-OFF AHEAD!",
+                "TILT ANGLE EXCEEDED 45°!",
+                "LOW OBSTACLE AT 32 CM!"
+            ];
+
+            let reflexState = 'idle'; // 'idle' | 'waiting' | 'alert'
+            let reflexTimer = null;
+            let reflexStartTime = 0;
+            let bestReflexMs = null;
+
+            function triggerReflexHazard() {
+                reflexState = 'alert';
+                reflexStartTime = performance.now();
+                const prompt = hazardPrompts[Math.floor(Math.random() * hazardPrompts.length)];
+                reflexStage.className = 'reflex-stage alert';
+                reflexBadge.textContent = '● HAZARD ALERT — TAP NOW!';
+                reflexBadge.style.color = 'var(--accent-red)';
+                reflexMainText.textContent = prompt;
+                reflexSubText.textContent = 'Tap the button below or press Spacebar immediately!';
+                reflexActionBtn.textContent = 'STOP / REACT NOW!';
+            }
+
+            function handleReflexInput() {
+                if (reflexState === 'idle') {
+                    reflexState = 'waiting';
+                    reflexStage.className = 'reflex-stage armed';
+                    reflexBadge.textContent = '● SCANNING PATH...';
+                    reflexBadge.style.color = 'var(--ink-primary)';
+                    reflexMainText.textContent = 'Wait for the hazard alert...';
+                    reflexSubText.textContent = 'Do not tap until the red alert appears.';
+                    reflexActionBtn.textContent = 'Waiting for Hazard...';
+
+                    const delay = 1400 + Math.floor(Math.random() * 2400);
+                    reflexTimer = setTimeout(triggerReflexHazard, delay);
+                } else if (reflexState === 'waiting') {
+                    clearTimeout(reflexTimer);
+                    reflexState = 'idle';
+                    reflexStage.className = 'reflex-stage';
+                    reflexBadge.textContent = 'TOO EARLY';
+                    reflexBadge.style.color = 'var(--accent-amber)';
+                    reflexMainText.textContent = 'False start! Wait for the alert.';
+                    reflexSubText.textContent = 'Ortho-Grip waits for a confirmed echo before buzzing.';
+                    reflexActionBtn.textContent = 'Try Again';
+                } else if (reflexState === 'alert') {
+                    const elapsed = Math.max(1, Math.round(performance.now() - reflexStartTime));
+                    reflexState = 'idle';
+                    reflexLastVal.textContent = elapsed + ' ms';
+                    if (bestReflexMs === null || elapsed < bestReflexMs) {
+                        bestReflexMs = elapsed;
+                        reflexBestVal.textContent = bestReflexMs + ' ms';
+                    }
+
+                    const diff = elapsed - 60;
+                    reflexStage.className = 'reflex-stage success';
+                    reflexBadge.textContent = '● BENCHMARK RECORDED';
+                    reflexBadge.style.color = 'var(--accent-green)';
+                    reflexMainText.textContent = 'Your Reflex: ' + elapsed + ' ms';
+                    reflexSubText.textContent = diff > 0
+                        ? 'Ortho-Grip’s Arduino UNO detected it ' + diff + ' ms faster than human reflexes!'
+                        : 'Incredible! You matched the Arduino UNO’s 60 ms loop.';
+                    reflexActionBtn.textContent = 'Run Another Test';
+                }
+            }
+
+            if (reflexActionBtn) {
+                reflexActionBtn.addEventListener('click', handleReflexInput);
+            }
+
+            document.addEventListener('keydown', function (e) {
+                if (e.code === 'Space' && (reflexState === 'waiting' || reflexState === 'alert')) {
+                    e.preventDefault();
+                    handleReflexInput();
+                }
+            });
+
+            // ==================================================================
+            // 7. VISITOR FIELD-ENVIRONMENT POLL
+            // ==================================================================
+            const pollVotes = [48, 40, 33, 21];
+            const pollNotes = [
+                "Ultrasonic 40 kHz sonar operates independently of ambient lighting—detecting step-downs and concrete curbs in complete darkness up to 70 cm ahead.",
+                "In busy school or transit corridors, forward acoustic alerts warn of sudden stops and backpacks before physical cane contact occurs.",
+                "Mid-shaft placement of the 4-in-1 box keeps the cane lightweight and balanced when navigating uneven pavement or gravel.",
+                "Consistent 60 ms polling helps users build spatial confidence when navigating unfamiliar hallways, doorways, and lobbies."
+            ];
+
+            const pollOptionsGrid = document.getElementById('pollOptionsGrid');
+            const pollTotalCount = document.getElementById('pollTotalCount');
+            const pollInsightBox = document.getElementById('pollInsightBox');
+
+            function renderPoll(selectedIdx) {
+                const total = pollVotes.reduce(function (sum, v) { return sum + v; }, 0);
+                pollTotalCount.textContent = total + ' Visitor Votes';
+                const buttons = pollOptionsGrid.querySelectorAll('.poll-option');
+                buttons.forEach(function (btn, idx) {
+                    const pct = Math.round((pollVotes[idx] / total) * 100);
+                    const fill = btn.querySelector('.poll-fill');
+                    const pctLabel = btn.querySelector('.poll-pct');
+                    if (fill) fill.style.width = pct + '%';
+                    if (pctLabel) pctLabel.textContent = pct + '%';
+                    btn.classList.toggle('voted', idx === selectedIdx);
+                });
+                if (typeof selectedIdx === 'number' && pollInsightBox) {
+                    pollInsightBox.innerHTML = '<strong>Engineering Field Note:</strong> ' + pollNotes[selectedIdx];
+                }
+            }
+
+            if (pollOptionsGrid) {
+                pollOptionsGrid.querySelectorAll('.poll-option').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        const idx = Number(btn.getAttribute('data-poll'));
+                        pollVotes[idx] += 1;
+                        renderPoll(idx);
+                    });
+                });
+            }
         })();
     </script>
 </body>
